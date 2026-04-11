@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.db
+db.sqlite3
+.DS_Store
+.git/
+.gitignore
+hub.log
+*_refresh_errors.log
+sync_unmatched.log
+downloads/
+Lego Hub.code-workspace
+config.json
+config copy.json
+Dockerfile
+.dockerignore

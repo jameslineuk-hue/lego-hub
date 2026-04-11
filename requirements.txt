@@ -1,0 +1,9 @@
+flask
+flask-sqlalchemy
+flask-cors
+psycopg2-binary
+reportlab
+feedparser
+requests
+beautifulsoup4
+gunicorn

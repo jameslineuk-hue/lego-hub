@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lego Master Hub - {% block title %}{% endblock %}</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Main Style CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="bg-dark text-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black py-3 border-bottom border-secondary fixed-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <i class="fas fa-cubes text-warning fs-3 me-2"></i>
+                <span class="fw-bold tracking-tight">LEGO <span class="text-warning">MASTER HUB V2.0</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item mx-2">
+                        <a class="nav-link px-3 rounded-pill transition-all {% if request.path == '/' %}active bg-warning text-dark{% endif %}"
+                            href="/">
+                            <i class="fas fa-home me-2"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link px-3 rounded-pill transition-all {% if request.path == '/information' %}active bg-warning text-dark{% endif %}"
+                            href="/information">
+                            <i class="fas fa-info-circle me-2"></i>Information
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link px-3 rounded-pill transition-all {% if request.path == '/search' %}active bg-warning text-dark{% endif %}"
+                            href="/search">
+                            <i class="fas fa-search me-2"></i>Search/Add
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link px-3 rounded-pill transition-all {% if request.path == '/contacts' %}active bg-warning text-dark{% endif %}"
+                            href="/contacts">
+                            <i class="fas fa-address-book me-2"></i>Contacts
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link px-3 rounded-pill transition-all {% if request.path == '/sets' %}active bg-warning text-dark{% endif %}"
+                            href="/sets">
+                            <i class="fas fa-boxes me-2"></i>Sets
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link px-3 rounded-pill transition-all {% if request.path == '/id-recovery' %}active bg-warning text-dark{% endif %}"
+                            href="/id-recovery">
+                            <i class="fas fa-fingerprint me-2"></i>ID Recovery
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link px-3 rounded-pill transition-all {% if request.path == '/bargains' %}active bg-warning text-dark{% endif %}"
+                            href="/bargains">
+                            <i class="fas fa-tags me-2"></i>Bargains
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link px-3 rounded-pill transition-all {% if request.path == '/maintenance' %}active bg-warning text-dark{% endif %}"
+                            href="/maintenance">
+                            <i class="fas fa-wrench me-2"></i>Maintenance
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <main class="container-fluid py-5 px-4 content-fade-in">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black py-4 border-top border-secondary text-center text-secondary">
+        <div class="container">
+            <p class="mb-0 small">Lego Master Hub &copy; 2026. Data sourced from Brickset API & Brick Architects.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>

@@ -1,0 +1,349 @@
+:root {
+    --bg-light: #f4f6f9;
+    --bg-white: #ffffff;
+    --primary: #FFD700;
+    /* Lego Yellow */
+    --secondary: #e5001a;
+    /* Lego Red */
+    --accent: #006eb7;
+    /* Lego Blue */
+    --text-dark: #212529;
+    --text-muted: #6c757d;
+    --border-color: #dee2e6;
+    --card-bg: #ffffff;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    padding-top: 85px;
+}
+
+.navbar {
+    background-color: var(--accent);
+    /* Lego Blue for Navbar */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand .text-warning {
+    color: var(--primary) !important;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    color: var(--primary);
+}
+
+.nav-link.active {
+    font-weight: 700;
+    color: #fff !important;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 110, 183, 0.1);
+    border-color: var(--accent);
+}
+
+.card-clickable {
+    cursor: pointer;
+}
+
+.card-img-top {
+    height: 180px;
+    object-fit: contain;
+    padding: 1rem;
+    background-color: #ffffff;
+    border-radius: 12px 12px 0 0;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: #212529;
+    border: none;
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: #e6c200;
+    transform: scale(1.05);
+}
+
+.btn-secondary {
+    background-color: #e9ecef;
+    border: 1px solid var(--border-color);
+    color: var(--text-dark);
+}
+
+.btn-secondary:hover {
+    background-color: #dee2e6;
+}
+
+.bg-dark {
+    background-color: #f8f9fa !important;
+}
+
+.bg-black {
+    background-color: var(--accent) !important;
+}
+
+.text-warning {
+    color: #f39c12 !important;
+    /* Slightly darker gold for light mode visibility */
+}
+
+.rounded-pill {
+    border-radius: 50rem !important;
+}
+
+.transition-all {
+    transition: all 0.3s ease;
+}
+
+.content-fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pagination {
+    background: transparent;
+}
+
+.page-link {
+    background-color: var(--bg-white);
+    border-color: var(--border-color);
+    color: var(--accent);
+}
+
+.page-link:hover {
+    background-color: var(--accent);
+    color: white;
+}
+
+.page-item.active .page-link {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+.form-control,
+.form-select {
+    background-color: var(--bg-white) !important;
+    border-color: var(--border-color);
+    color: var(--text-dark) !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--bg-white);
+    border-color: var(--accent);
+    color: var(--text-dark);
+    box-shadow: 0 0 0 0.25rem rgba(0, 110, 183, 0.15);
+}
+
+.badge {
+    padding: 0.5em 0.8em;
+    font-weight: 600;
+}
+
+.badge-yellow {
+    background-color: var(--primary);
+    color: #000;
+}
+
+.badge-red {
+    background-color: var(--secondary);
+    color: #fff;
+}
+
+.table {
+    color: var(--text-dark);
+    border-color: var(--border-color);
+}
+
+.table thead th {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.table tbody tr:hover {
+    background-color: rgba(0, 110, 183, 0.03);
+}
+
+.tracking-tight {
+    letter-spacing: -0.02em;
+}
+
+/* Specific Dark Gradients removal */
+.bg-gradient-dark {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+}
+
+.hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.z-index-10 {
+    z-index: 10;
+}
+
+/* Custom Utilities for Part Search */
+.search-type-select {
+    max-width: 160px;
+    border-right: 1px solid #444 !important;
+}
+
+.spinner-large {
+    width: 3rem;
+    height: 3rem;
+}
+
+.part-preview-card {
+    min-height: 350px;
+}
+
+.part-preview-img {
+    max-height: 280px;
+    object-fit: contain;
+}
+
+/* Print Styles for Contact Sheets */
+@media print {
+    body {
+        padding-top: 0 !important;
+        background-color: white !important;
+        color: black !important;
+    }
+    
+    .navbar, footer, .no-print {
+        display: none !important;
+    }
+    
+    /* Force Grid View to act as a proper Contact Sheet Grid */
+    #grid-container {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 20px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        align-items: start !important;
+    }
+    
+    #grid-container > div {
+        flex: none !important;
+        max-width: none !important;
+        width: 100% !important;
+        padding: 0 !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+    .card {
+        border: 1px solid #ddd !important;
+        box-shadow: none !important;
+        border-radius: 4px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        background-color: #fff !important;
+        height: auto !important;
+        min-height: 220px !important;
+    }
+
+    .card-img-top {
+        height: 120px !important;
+        max-height: 120px !important;
+        padding: 0.5rem !important;
+        object-fit: contain !important;
+        background-color: transparent !important;
+    }
+
+    .card-body {
+        padding: 0.75rem !important;
+        text-align: center !important;
+        color: black !important;
+    }
+
+    .card-body h6 {
+        color: black !important;
+        font-weight: bold !important;
+        font-size: 0.85rem !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+
+    .card-body p {
+        color: #555 !important;
+        font-size: 0.75rem !important;
+        margin-bottom: 0 !important;
+    }
+
+    /* Override Dark theme utility classes inside cards */
+    .bg-dark {
+        background-color: transparent !important;
+    }
+    
+    .text-white {
+        color: black !important;
+    }
+    
+    .badge {
+        border: 1px solid #777 !important;
+        color: #000 !important;
+        background-color: #fff !important;
+        font-size: 0.7rem !important;
+        padding: 0.3em 0.6em !important;
+    }
+
+    /* Table override if Table View is printed */
+    #table-container {
+        box-shadow: none !important;
+    }
+    
+    table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+    }
+    
+    th, td {
+        border: 1px solid #ddd !important;
+        color: #000 !important;
+        background-color: #fff !important;
+        padding: 6px !important;
+    }
+    
+    th {
+        background-color: #f4f6f9 !important;
+        font-weight: bold !important;
+    }
+}

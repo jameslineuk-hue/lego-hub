@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}Amazon UK Bargains{% endblock %}
+
+{% block content %}
+<div class="row mb-5 align-items-center">
+    <div class="col-lg-8">
+        <h1 class="fw-bold tracking-tight mb-2">AMAZON UK <span class="text-warning">BARGAINS</span></h1>
+        <p class="text-muted lead mb-0">Track the latest Lego deals with our real-time RSS monitoring.</p>
+    </div>
+    <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+        <button id="refresh-bargains" class="btn btn-primary rounded-pill px-4 fw-bold shadow">
+            <i class="fas fa-sync-alt me-2"></i> REFRESH DEALS
+        </button>
+    </div>
+</div>
+
+<div id="bargains-grid" class="row g-4 mb-5">
+    <!-- Loaded via JS -->
+</div>
+
+<div id="loading-bargains" class="text-center d-none my-5">
+    <div class="spinner-border text-warning" role="status" style="width: 3rem; height: 3rem;"></div>
+    <p class="mt-4 text-muted fw-bold">Monitoring Amazon FEED...</p>
+</div>
+
+<div id="no-bargains" class="text-center d-none my-5">
+    <i class="fas fa-search-dollar text-muted fs-1 mb-3"></i>
+    <h4 class="text-white">No Current Bargains</h4>
+    <p class="text-muted">Check back later for new Lego deals.</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    async function loadBargains() {
+        const grid = document.getElementById('bargains-grid');
+        const loader = document.getElementById('loading-bargains');
+        const noBargains = document.getElementById('no-bargains');
+
+        loader.classList.remove('d-none');
+        grid.innerHTML = '';
+        noBargains.classList.add('d-none');
+
+        try {
+            const response = await fetch('/api/bargains');
+            const data = await response.json();
+
+            loader.classList.add('d-none');
+
+            if (!data || data.length === 0) {
+                noBargains.classList.remove('d-none');
+                return;
+            }
+
+            data.forEach(b => {
+                const col = document.createElement('div');
+                col.className = 'col-md-6 col-xl-4 col-xxl-3 hover-lift content-fade-in';
+
+                // Clean summary from HTML tags for better display
+                const cleanSummary = b.summary.replace(/<[^>]*>?/gm, '').trim();
+
+                // Extract set number from title (starts with the number)
+                const set_num = b.title.split(' ')[0];
+
+                col.innerHTML = `
+                    <div class="card h-100 p-0 shadow-sm border-0 overflow-hidden bg-white" style="cursor: pointer;" onclick="if(!event.target.closest('a')) window.open('https://brickset.com/sets/${set_num}', '_blank')">
+                        <div class="position-absolute top-0 start-0 p-3 z-index-10">
+                            <span class="badge bg-danger rounded-pill shadow-sm py-2 px-3 fw-bold">DEAL</span>
+                        </div>
+                        <div class="bg-light m-2 rounded-3 overflow-hidden d-flex align-items-center justify-content-center" style="height: 220px; background-color: #f8f9fa;">
+                            <img src="${b.image}" class="img-fluid" alt="${b.title}" 
+                                 style="max-height: 200px; width: auto; object-fit: contain;" 
+                                 onerror="this.onerror=null; this.src='https://images.brickset.com/sets/small/${b.title.split(' ')[0]}.jpg'; this.onerror=function(){this.src='https://images.brickset.com/sets/images/0-1.jpg';}">
+                        </div>
+                        <div class="card-body p-4 pt-2">
+                            <h5 class="fw-bold tracking-tight text-dark mb-2 text-truncate-2" style="min-height: 3rem; font-size: 1.1rem;">${b.title}</h5>
+                            <div class="text-muted small mb-4 overflow-hidden" style="max-height: 4.5rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;">
+                                ${cleanSummary || 'Click view deal for more details.'}
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between pt-3 border-top border-light">
+                                <span class="text-muted small"><i class="far fa-clock me-1"></i> ${new Date(b.published).toLocaleDateString()}</span>
+                                <a href="${b.link}" target="_blank" class="btn btn-warning btn-sm rounded-pill px-4 fw-bold shadow-sm">
+                                    VIEW DEAL <i class="fas fa-external-link-alt ms-2"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(col);
+            });
+        } catch (err) {
+            console.error(err);
+            loader.classList.add('d-none');
+            noBargains.classList.remove('d-none');
+        }
+    }
+
+    document.getElementById('refresh-bargains').addEventListener('click', loadBargains);
+    loadBargains();
+</script>
+{% endblock %}

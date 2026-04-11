@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+
+{% block title %}Information{% endblock %}
+
+{% block content %}
+<div class="row align-items-center mb-5">
+    <div class="col-lg-8">
+        <h1 class="display-4 fw-bold tracking-tight mb-2">Inventory <span class="text-warning">Insights</span></h1>
+        <p class="lead text-muted" id="info-subtitle">Explore your collection hierarchy by categories, subgroups, and
+            classes.</p>
+    </div>
+    <div class="col-lg-4 text-lg-end">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-lg-end bg-dark bg-opacity-10 p-3 rounded-pill" id="breadcrumb-list">
+                <li class="breadcrumb-item active" id="breadcrumb-home">Categories</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div id="info-container" class="row g-4">
+    <!-- Content will be injected here -->
+    <div class="text-center py-5">
+        <div class="spinner-border text-warning" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const container = document.getElementById('info-container');
+    const breadcrumbList = document.getElementById('breadcrumb-list');
+    const subtitle = document.getElementById('info-subtitle');
+
+    let currentView = 'categories';
+    let currentState = { category_id: null, subgroup_id: null };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadCategories();
+    });
+
+    async function loadCategories() {
+        container.innerHTML = '<div class="text-center py-5"><div class="spinner-border text-warning"></div></div>';
+        try {
+            const res = await fetch('/api/info/categories');
+            const data = await res.json();
+
+            renderBreadcrumbs();
+            subtitle.textContent = "Browse your high-level Lego categories and see how many parts you've collected in each.";
+
+            container.innerHTML = '';
+            data.forEach(cat => {
+                const col = document.createElement('div');
+                col.className = 'col-md-4 col-lg-3';
+                col.innerHTML = `
+                    <div class="card p-4 h-100 border-0 shadow-lg card-clickable text-center" onclick="loadSubgroups(${cat.id})">
+                        <div class="p-3 bg-danger bg-opacity-10 rounded-circle mx-auto mb-3" style="width: 70px; height: 70px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-layer-group text-danger fs-3"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark mb-1">${cat.name}</h5>
+                        <p class="text-muted small mb-0">${cat.part_count} Parts</p>
+                    </div>
+                `;
+                container.appendChild(col);
+            });
+        } catch (err) {
+            container.innerHTML = `<div class="alert alert-danger">Error loading categories: ${err.message}</div>`;
+        }
+    }
+
+    async function loadSubgroups(catId) {
+        container.innerHTML = '<div class="text-center py-5"><div class="spinner-border text-warning"></div></div>';
+        try {
+            const res = await fetch(`/api/info/subgroups/${catId}`);
+            const data = await res.json();
+
+            currentState.category_id = catId;
+            currentState.category_name = data.category_name;
+            currentView = 'subgroups';
+
+            renderBreadcrumbs();
+            subtitle.textContent = `Showing subgroups for ${data.category_name}. Click a subgroup to see specific classes.`;
+
+            container.innerHTML = '';
+            data.subgroups.forEach(sub => {
+                const col = document.createElement('div');
+                col.className = 'col-md-4 col-lg-3';
+                col.innerHTML = `
+                    <div class="card p-4 h-100 border-0 shadow-lg card-clickable text-center" onclick="loadClasses(${sub.id})">
+                        <div class="p-3 bg-warning bg-opacity-10 rounded-circle mx-auto mb-3" style="width: 70px; height: 70px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-tags text-warning fs-3"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark mb-1">${sub.name}</h5>
+                        <p class="text-muted small mb-0">${sub.part_count} Parts</p>
+                    </div>
+                `;
+                container.appendChild(col);
+            });
+        } catch (err) {
+            container.innerHTML = `<div class="alert alert-danger">Error loading subgroups: ${err.message}</div>`;
+        }
+    }
+
+    async function loadClasses(subId) {
+        container.innerHTML = '<div class="text-center py-5"><div class="spinner-border text-warning"></div></div>';
+        try {
+            const res = await fetch(`/api/info/classes/${subId}`);
+            const data = await res.json();
+
+            currentState.subgroup_id = subId;
+            currentState.subgroup_name = data.subgroup_name;
+            currentState.category_id = data.category_id;
+            currentState.category_name = data.category_name;
+            currentView = 'classes';
+
+            renderBreadcrumbs();
+            subtitle.textContent = `Detailed characterization for ${data.subgroup_name}.`;
+
+            container.innerHTML = '';
+            data.classes.forEach(cls => {
+                const col = document.createElement('div');
+                col.className = 'col-md-4 col-lg-3';
+                col.innerHTML = `
+                    <div class="card p-4 h-100 border-0 shadow-lg text-center">
+                        <div class="p-3 bg-info bg-opacity-10 rounded-circle mx-auto mb-3" style="width: 70px; height: 70px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-sitemap text-info fs-3"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark mb-1">${cls.name}</h5>
+                        <p class="text-muted small mb-0">${cls.part_count} Parts</p>
+                    </div>
+                `;
+                container.appendChild(col);
+            });
+        } catch (err) {
+            container.innerHTML = `<div class="alert alert-danger">Error loading classes: ${err.message}</div>`;
+        }
+    }
+
+    function renderBreadcrumbs() {
+        breadcrumbList.innerHTML = '';
+
+        // Home (Categories)
+        const homeLi = document.createElement('li');
+        homeLi.className = `breadcrumb-item ${currentView === 'categories' ? 'active' : ''}`;
+        if (currentView === 'categories') {
+            homeLi.textContent = 'Categories';
+        } else {
+            const a = document.createElement('a');
+            a.href = '#';
+            a.className = 'text-decoration-none text-primary fw-bold';
+            a.textContent = 'Categories';
+            a.onclick = (e) => {
+                e.preventDefault();
+                currentView = 'categories';
+                loadCategories();
+            };
+            homeLi.appendChild(a);
+        }
+        breadcrumbList.appendChild(homeLi);
+
+        // Category
+        if (currentView === 'subgroups' || currentView === 'classes') {
+            const catLi = document.createElement('li');
+            catLi.className = `breadcrumb-item ${currentView === 'subgroups' ? 'active' : ''}`;
+            if (currentView === 'subgroups') {
+                catLi.textContent = currentState.category_name;
+            } else {
+                const a = document.createElement('a');
+                a.href = '#';
+                a.className = 'text-decoration-none text-primary fw-bold';
+                a.textContent = currentState.category_name;
+                a.onclick = (e) => {
+                    e.preventDefault();
+                    loadSubgroups(currentState.category_id);
+                };
+                catLi.appendChild(a);
+            }
+            breadcrumbList.appendChild(catLi);
+        }
+
+        // Subgroup
+        if (currentView === 'classes') {
+            const subLi = document.createElement('li');
+            subLi.className = 'breadcrumb-item active';
+            subLi.textContent = currentState.subgroup_name;
+            breadcrumbList.appendChild(subLi);
+        }
+    }
+</script>
+
+<style>
+    .breadcrumb-item+.breadcrumb-item::before {
+        color: var(--text-muted);
+    }
+
+    .breadcrumb {
+        margin-bottom: 0;
+    }
+</style>
+{% endblock %}

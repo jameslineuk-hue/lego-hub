@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+
+{% block title %}Brickset Explorer{% endblock %}
+
+{% block content %}
+<div class="row mb-5 align-items-center">
+    <div class="col-lg-6">
+        <h1 class="fw-bold tracking-tight mb-2">BRICKSET <span class="text-warning">EXPLORER</span></h1>
+        <p class="text-muted lead mb-0">Browse and manage your personal collection via Brickset API v3.</p>
+    </div>
+    <div class="col-lg-6 text-lg-end mt-4 mt-lg-0">
+        <div class="input-group bg-dark border border-secondary rounded-pill overflow-hidden shadow-sm">
+            <input type="text" id="set-search" class="form-control bg-transparent border-0 text-dark px-4"
+                placeholder="Search by name or number #..." aria-label="Search sets" title="Search sets">
+            <button class="btn btn-warning px-4 rounded-0" id="set-search-btn">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="card p-4 mb-5 border-0 shadow-lg">
+    <div class="row g-3">
+        <div class="col-md-4">
+            <label for="theme-filter" class="form-label text-muted small text-uppercase mb-2 fw-bold">Filter
+                Theme</label>
+            <select id="theme-filter" class="form-select text-dark" title="Filter by Theme">
+                <option value="">All Themes</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label for="owned-filter" class="form-label text-muted small text-uppercase mb-2 fw-bold">Collection
+                Status</label>
+            <select id="owned-filter" class="form-select text-dark" title="Filter by Ownership Status">
+                <option value="">All Sets</option>
+                <option value="1">Owned</option>
+                <option value="0">Wanted / Not Managed</option>
+            </select>
+        </div>
+        <div class="col-md-4 d-flex align-items-end">
+            <button id="apply-filters" class="btn btn-primary w-100 rounded-pill fw-bold">
+                <i class="fas fa-filter me-2"></i> APPLY FILTERS
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Results -->
+<div id="sets-grid" class="row g-4 mb-5">
+    <!-- Loaded via JS -->
+</div>
+
+<div id="loading-sets" class="text-center d-none my-5">
+    <div class="spinner-border text-warning" role="status"></div>
+    <p class="mt-3 text-muted">Syncing with Brickset...</p>
+</div>
+
+<div id="no-sets" class="text-center d-none my-5">
+    <i class="fas fa-box-open text-muted fs-1 mb-3"></i>
+    <h4 class="text-white">No Sets Found</h4>
+    <p class="text-muted">Try adjusting your filters or search terms.</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    async function loadThemes() {
+        const response = await fetch('/api/sets/themes');
+        const data = await response.json();
+        const select = document.getElementById('theme-filter');
+        data.forEach(t => {
+            const opt = document.createElement('option');
+            opt.value = t.theme;
+            opt.textContent = `${t.theme} (${t.setCount})`;
+            select.appendChild(opt);
+        });
+    }
+
+    async function searchSets() {
+        const query = document.getElementById('set-search').value;
+        const theme = document.getElementById('theme-filter').value;
+        const owned = document.getElementById('owned-filter').value;
+
+        const grid = document.getElementById('sets-grid');
+        const loader = document.getElementById('loading-sets');
+        const noSets = document.getElementById('no-sets');
+
+        loader.classList.remove('d-none');
+        grid.innerHTML = '';
+        noSets.classList.add('d-none');
+
+        const params = new URLSearchParams({ query, theme, owned });
+        const response = await fetch(`/api/sets/search?${params}`);
+        const data = await response.json();
+
+        loader.classList.add('d-none');
+
+        if (!data || data.length === 0) {
+            noSets.classList.remove('d-none');
+            return;
+        }
+
+        data.forEach(s => {
+            const col = document.createElement('div');
+            col.className = 'col-md-4 col-xl-3';
+            col.innerHTML = `
+                <div class="card h-100 p-0 shadow overflow-hidden position-relative" style="cursor: pointer;" onclick="if(!event.target.closest('button')) window.open('https://brickset.com/sets/${s.number}', '_blank')">
+                    <div class="position-absolute top-0 end-0 p-2 z-index-10">
+                        <span class="badge ${s.collection.owned ? 'bg-success' : 'bg-dark border border-secondary text-muted'}">
+                            ${s.collection.owned ? 'OWNED' : 'NOT OWNED'}
+                        </span>
+                    </div>
+                    <img src="${s.image.imageURL}" class="card-img-top bg-white p-3" alt="${s.name}" style="height: 220px; object-fit: contain;">
+                    <div class="card-body p-4 bg-white">
+                        <span class="badge bg-warning text-dark mb-2">#${s.number}</span>
+                        <h5 class="fw-bold text-dark mb-2 text-truncate-2">${s.name}</h5>
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <p class="text-muted small mb-0"><i class="fas fa-cubes me-1"></i> ${s.pieces || '?'} pcs</p>
+                            </div>
+                            <div class="col-6">
+                                <p class="text-muted small mb-0"><i class="fas fa-calendar me-1"></i> ${s.year}</p>
+                            </div>
+                        </div>
+                        <button class="btn ${s.collection.owned ? 'btn-outline-danger' : 'btn-primary'} w-100 rounded-pill btn-sm fw-bold" 
+                                onclick="toggleOwned(${s.setID}, ${!s.collection.owned})">
+                            <i class="fas ${s.collection.owned ? 'fa-minus-circle' : 'fa-plus-circle'} me-2"></i>
+                            ${s.collection.owned ? 'REMOVE FROM OWNED' : 'ADD TO OWNED'}
+                        </button>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(col);
+        });
+    }
+
+    async function toggleOwned(setID, owned) {
+        const response = await fetch('/api/sets/collection', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ setID, owned })
+        });
+        const result = await response.json();
+        if (result.status === 'success') {
+            searchSets(); // Refresh view
+        } else {
+            alert('Failed to update collection. Is your API key configured?');
+        }
+    }
+
+    document.getElementById('set-search-btn').addEventListener('click', searchSets);
+    document.getElementById('apply-filters').addEventListener('click', searchSets);
+    document.getElementById('set-search').addEventListener('keypress', (e) => { if (e.key === 'Enter') searchSets(); });
+
+    loadThemes();
+    searchSets(); // Load initially
+</script>
+{% endblock %}

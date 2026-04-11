@@ -1,0 +1,209 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row align-items-center mb-5">
+    <div class="col-lg-8">
+        <h1 class="display-4 fw-bold tracking-tight mb-2">Welcomes to the <span class="text-warning">Lego Master
+                Hub</span></h1>
+        <p class="lead text-muted">Manage your parts, search Brick Architect database, and track Brickset bargains all
+            in one place.</p>
+    </div>
+    <div class="col-lg-4 text-lg-end no-print">
+        <a href="/search" class="btn btn-primary btn-lg shadow-sm px-4 rounded-pill">
+            <i class="fas fa-plus me-2"></i>Add New Part
+        </a>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <!-- Stat Cards -->
+    <div class="col-md-3">
+        <div class="card p-4 h-100 border-0 shadow-lg">
+            <div class="d-flex align-items-center">
+                <div class="p-3 bg-primary bg-opacity-10 rounded-3 me-3">
+                    <i class="fas fa-puzzle-piece text-warning fs-3"></i>
+                </div>
+                <div>
+                    <h5 class="text-muted small text-uppercase mb-0 fw-bold">Total Parts</h5>
+                    <h2 class="mb-0 fw-bold">{{ parts_count }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <a href="/information" class="text-decoration-none">
+            <div class="card p-4 h-100 border-0 shadow-lg card-clickable">
+                <div class="d-flex align-items-center">
+                    <div class="p-3 bg-danger bg-opacity-10 rounded-3 me-3">
+                        <i class="fas fa-layer-group text-danger fs-3"></i>
+                    </div>
+                    <div>
+                        <h5 class="text-muted small text-uppercase mb-0 fw-bold">Categories</h5>
+                        <h2 class="mb-0 fw-bold text-dark">{{ categories_count }}</h2>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-4 h-100 border-0 shadow-lg">
+            <div class="d-flex align-items-center">
+                <div class="p-3 bg-info bg-opacity-10 rounded-3 me-3">
+                    <i class="fas fa-boxes text-info fs-3"></i>
+                </div>
+                <div>
+                    <h5 class="text-muted small text-uppercase mb-0 fw-bold">Total Sets</h5>
+                    <h2 class="mb-0 fw-bold">{{ sets_count }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-4 h-100 border-0 shadow-lg">
+            <div class="d-flex align-items-center">
+                <div class="p-3 bg-success bg-opacity-10 rounded-3 me-3">
+                    <i class="fas fa-tags text-success fs-3"></i>
+                </div>
+                <div>
+                    <h5 class="text-muted small text-uppercase mb-0 fw-bold">Active Bargains</h5>
+                    <h2 class="mb-0 fw-bold">View List</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-3">
+        <div class="card p-4 h-100 border-0 shadow-lg">
+            <div class="d-flex align-items-center">
+                <div class="p-3 bg-info bg-opacity-10 rounded-3 me-3" style="background-color: rgba(0, 188, 212, 0.1);">
+                    <i class="fas fa-globe fs-3" style="color: #00bcd4;"></i>
+                </div>
+                <div>
+                    <h5 class="text-muted small text-uppercase mb-0 fw-bold">All Parts</h5>
+                    <h2 class="mb-0 fw-bold">{{ all_parts_count }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-4 h-100 border-0 shadow-lg">
+            <div class="d-flex align-items-center">
+                <div class="p-3 bg-dark bg-opacity-10 rounded-3 me-3">
+                    <i class="fas fa-database text-dark fs-3"></i>
+                </div>
+                <div>
+                    <h5 class="text-muted small text-uppercase mb-0 fw-bold">DB Version</h5>
+                    <h2 class="mb-0 fw-bold">{{ db_version }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-4 h-100 border-0 shadow-lg">
+            <div class="d-flex align-items-center">
+                <div class="p-3 bg-purple bg-opacity-10 rounded-3 me-3"
+                    style="background-color: rgba(111, 66, 193, 0.1);">
+                    <i class="fas fa-server text-purple fs-3" style="color: #6f42c1;"></i>
+                </div>
+                <div>
+                    <h5 class="text-muted small text-uppercase mb-0 fw-bold">DB Type</h5>
+                    <h2 class="mb-0 fw-bold" style="font-size: 1.1rem;">{{ db_type }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-4 h-100 border-0 shadow-lg">
+            <div class="d-flex align-items-center">
+                <div class="p-3 bg-secondary bg-opacity-10 rounded-3 me-3"
+                    style="background-color: rgba(108, 117, 125, 0.1);">
+                    <i class="fas fa-database text-secondary fs-3" style="color: #6c757d;"></i>
+                </div>
+                <div>
+                    <h5 class="text-muted small text-uppercase mb-0 fw-bold">DB Name</h5>
+                    <h2 class="mb-0 fw-bold" style="font-size: 1.1rem;">{{ db_name }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card p-4 h-100 shadow-lg border-0">
+            <h4 class="fw-bold mb-4 border-bottom border-secondary pb-3">Quick Search</h4>
+            <div class="input-group input-group-lg bg-dark rounded-pill border border-secondary overflow-hidden mb-4">
+                <input type="text" class="form-control bg-transparent border-0 text-dark" id="quick-search-input"
+                    placeholder="Enter part number (e.g., 3001)...">
+                <button class="btn btn-warning px-4 rounded-0" id="quick-search-btn">
+                    <i class="fas fa-search me-2"></i>Search
+                </button>
+            </div>
+            <p class="text-muted small">Our search tool will automatically check your local inventory first, then query
+                the Brick Architects Parts Guide.</p>
+        </div>
+    </div>
+    <div class="col-lg-6 mt-4 mt-lg-0">
+        <div class="card p-4 h-100 shadow-lg border-0 bg-gradient-dark">
+            <h4 class="fw-bold mb-4 border-bottom border-secondary pb-3">Getting Started</h4>
+            <ul class="list-unstyled mb-0">
+                <li class="mb-3 d-flex align-items-start">
+                    <div class="p-2 bg-light bg-opacity-10 rounded-circle me-3 mt-1">
+                        <i class="fas fa-check text-warning d-block"
+                            style="width: 14px; height: 14px; font-size: 12px; text-align: center;"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-1 fw-bold">Import Parts</h6>
+                        <p class="text-muted small mb-0">Navigate to Search/Add screen to populate your local database.
+                        </p>
+                    </div>
+                </li>
+                <li class="mb-3 d-flex align-items-start">
+                    <div class="p-2 bg-light bg-opacity-10 rounded-circle me-3 mt-1">
+                        <i class="fas fa-check text-warning d-block"
+                            style="width: 14px; height: 14px; font-size: 12px; text-align: center;"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-1 fw-bold">Connect Brickset</h6>
+                        <p class="text-muted small mb-0">Add your API Key in the config file to sync your owned sets.
+                        </p>
+                    </div>
+                </li>
+                <li class="d-flex align-items-start">
+                    <div class="p-2 bg-light bg-opacity-10 rounded-circle me-3 mt-1">
+                        <i class="fas fa-check text-warning d-block"
+                            style="width: 14px; height: 14px; font-size: 12px; text-align: center;"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-1 fw-bold">Export Inventory</h6>
+                        <p class="text-muted small mb-0">Generate PDF contact sheets directly from the Contacts screen.
+                        </p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('quick-search-btn').addEventListener('click', function () {
+        const partNum = document.getElementById('quick-search-input').value.trim();
+        if (partNum) {
+            window.location.href = `/search?q=${partNum}`;
+        }
+    });
+
+    document.getElementById('quick-search-input').addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+            document.getElementById('quick-search-btn').click();
+        }
+    });
+</script>
+{% endblock %}

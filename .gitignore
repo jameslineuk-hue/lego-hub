@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Logs
+*.log
+hub.log
+image_refresh_errors.log
+label_refresh_errors.log
+sync_unmatched.log
+
+# Mac OS
+.DS_Store
+
+# Credentials and Configs
+config.json
+config copy.json
+
+# Local Data Directories
+downloads/
+static/images/
+labels/
+
+# VSCode Workspace
+*.code-workspace
+.vscode/

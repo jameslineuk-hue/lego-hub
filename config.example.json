@@ -1,0 +1,16 @@
+{
+    "database": {
+        "host": "localhost",
+        "port": 5432,
+        "user": "postgres",
+        "password": "your_password",
+        "dbname": "legohub_mini",
+        "type": "postgresql-Local"
+    },
+    "brickset_api_key": "your_api_key",
+    "brickset_username": "your_username",
+    "brickset_password": "your_password",
+    "brickset_user_token": "your_token",
+    "labels_path": "./downloads/labels",
+    "images_path": "./downloads/images"
+}
