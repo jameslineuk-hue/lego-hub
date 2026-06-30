@@ -223,11 +223,5 @@ def run_maintenance():
     print(f"Already Correct:         {stats['existed']}")
     print(f"Failures:               {stats['failed']}")
 
-    print("\n\n--- MAINTENANCE COMPLETE ---")
-    print(f"Total Parts Processed:   {stats['processed']}")
-    print(f"New Mappings Added:      {stats['added']}")
-    print(f"Already in Table:        {stats['existed']}")
-    print(f"Failures:               {stats['failed']}")
-
 if __name__ == "__main__":
     run_maintenance()

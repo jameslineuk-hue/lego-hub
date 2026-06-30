@@ -786,6 +786,10 @@ def api_save_lookup(table_name):
 
 @app.route('/api/maintenance/lookups/<table_name>/<int:id>', methods=['DELETE'])
 def api_delete_lookup(table_name, id):
+    allowed = ['category', 'subgroup', 'class']
+    if table_name not in allowed:
+        return jsonify({"status": "error", "message": "Invalid table"}), 400
+
     success = execute_db(f"DELETE FROM dev.{table_name} WHERE id = %s", (id,))
     if success:
         return jsonify({"status": "success"})

@@ -24,6 +24,7 @@ sync_unmatched.log
 # Credentials and Configs
 config.json
 config copy.json
+config mini.json
 
 # Local Data Directories
 downloads/
